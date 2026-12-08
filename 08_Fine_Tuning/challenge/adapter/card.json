@@ -1,0 +1,29 @@
+{
+  "name": "payroll-extract-qwen3vl2b-r4",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "base_licence": "apache-2.0",
+  "base_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "rank": 4,
+  "alpha": 8,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "base_layers": 28,
+  "base_hidden": 2048,
+  "base_architecture": "Qwen3VLForConditionalGeneration",
+  "data_path": "train.jsonl (regenerate with 08_Fine_Tuning/challenge/train/convert.py; not committed)",
+  "data_rows": 58,
+  "data_sha256": "da9ac447a211c5a667a0e071dc0e3057",
+  "data_notes": "58 train pages (16 valid pages held out for rank choice, 26 eval pages never used), converted from use_case/data/row_labels.jsonl; why dropped; images rectified with manifest corners then resized to 1568 px",
+  "eval_harness": "finetuning/eval (field_accuracy)",
+  "eval_baseline": 0.793,
+  "eval_candidate": 0.963,
+  "trained_at": "2026-12-08",
+  "notes": "Loss on assistant tokens only (prompt masked). Page-level records, train split only (58 synthetic pages); eval split held out by sha256 of filename. eval_baseline is the BASE model prompted (same weights, no adapter) on the 26 eval pages, not a closed model: no closed-model run exists. adapter_config.json does not record the base model name, so the base id and revision above are from this card. Weights: adapters.safetensors beside this file (17.5 MB, rank 4, alpha 8 -> scale 2.0, 196 LoRA targets across all 28 layers incl. MLP projections)."
+}

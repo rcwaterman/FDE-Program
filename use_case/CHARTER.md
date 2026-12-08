@@ -44,7 +44,7 @@ The payroll reps will act as humans in the loop, performing a review instead of 
 
 **How would the firm measure it? Which numbers should move?**
 
-There should be a decrease in the time it takes to process one payroll.
+There should be a decrease in the time it takes to process one payroll. Week 8 adds a measurable extraction-quality bar for the review step: on held-out synthetic pages the fine-tuned model reproduced 96% of fields and got 60% of rows fully correct, so reviewers still check every row. Time per payroll has not been measured.
 
 ---
 
@@ -62,6 +62,8 @@ would notice.
 | **In** | Client payroll form containing the following handwritten information: Employee Last Name,Pay Rate(Optional),Reg Hours,OT Hours,Vacation Hours,Sick Hours,Holiday Hours,PTO Hours,Other Hours,Cash Tips Amount,Credit Tips Amount,Bonus Amount,Commission Amount,Other Amount,Department (optional),Deduction Code (Optional),Deduction Amount (Optional),Project (optional),Job (optional) |
 | **Out** | A csv containing the following information: Employee Last Name,Pay Rate(Optional),Reg Hours,OT Hours,Vacation Hours,Sick Hours,Holiday Hours,PTO Hours,Other Hours,Cash Tips Amount,Credit Tips Amount,Bonus Amount,Commission Amount,Other Amount,Department (optional),Deduction Code (Optional),Deduction Amount (Optional),Project (optional),Job (optional)|
 
+> **Note (Week 8):** the extraction contract that was actually evaluated has 21 fields per employee row, including employee number and first name (the identifiers used to match the employee at import), not only last name. See `use_case/evals/golden.jsonl` for the row shape.
+
 ---
 
 ## Decisions made later
@@ -76,4 +78,4 @@ would notice.
 | --- | --- | --- |
 | 3 | Retrieval approach | <!-- TC3 --> |
 | 5 | Agent architecture | <!-- TC5 --> |
-| 8 | Model | <!-- TC8 --> |
+| 8 | Model | Fine-tuned local VLM (`Qwen3-VL-2B-Instruct`, rank-4 LoRA) for the extraction step, on rectified page images: 0.963 field accuracy vs 0.793 prompted-only on 26 held-out synthetic pages. Rejected: a 7B model prompted (slower, not better), unrectified inputs (about 0.36 lower), a base with an unclear licence. Not yet compared with a closed model. See `08_Fine_Tuning/challenge/SUBMISSION.md`. |

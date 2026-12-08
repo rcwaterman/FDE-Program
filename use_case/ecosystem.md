@@ -69,6 +69,16 @@ A local model is not ideal for this application given the findings from this wee
 Nothing would have to be modified about the model or endpoint. The only thing that might change is that it would be deployed via openshift or helm instead of docker, but the foundational architecture would remain the same.
 
 ---
+## Week 8
+Where a fine-tuned model would run. Patterns only; no hostnames, costs or architecture details.
+
+- **Today:** the model runs locally on a developer workstation (Apple silicon). The open weights come from a public model hub, which the Week 1 reachability test showed is reachable. The adapter is small (about 17 MB), so it can move through an internal registry if the hub is ever blocked.
+- **Production:** the current deployment target is CPU-only containers, which cannot serve a vision-language model at acceptable speed. It would need a separate GPU inference service. Open question for the Enterprise AI Team, who manage endpoints: can an open-weights model be hosted behind an internal endpoint, and what is the approval path?
+- **Licence:** the base model is Apache-2.0 and the adapter inherits those terms, so there is no commercial-use restriction.
+- **Data residency:** a local model sends no payroll data outside the machine or network. That is the reason the Week 2 conclusion ("a local model is not ideal") was worth revisiting.
+- **Cost basis:** an amortised hardware figure was supplied for the cost estimate; see `08_Fine_Tuning/challenge/SUBMISSION.md`. Timings in that estimate came from a workstation, not the target hardware.
+
+---
 ## Week 9 — the full checklist
 
 <!--

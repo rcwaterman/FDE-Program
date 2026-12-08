@@ -1,0 +1,8 @@
+{"model": "qwen2.5vl:7b", "seconds": 34.17678070900729, "input_tokens": 2771, "output_tokens": 1581}
+{"model": "qwen2.5vl:7b", "seconds": 33.80525416698947, "input_tokens": 2939, "output_tokens": 1662}
+{"model": "qwen2.5vl:7b", "seconds": 26.92563145799795, "input_tokens": 3499, "output_tokens": 1209}
+{"model": "qwen2.5vl:7b", "seconds": 40.481345708001754, "input_tokens": 3331, "output_tokens": 1964}
+{"model": "qwen2.5vl:7b", "seconds": 19.850776417006273, "input_tokens": 3331, "output_tokens": 823}
+{"model": "qwen2.5vl:7b", "seconds": 265.30072183300217, "input_tokens": 3219, "output_tokens": 13165}
+{"model": "qwen2.5vl:7b", "seconds": 32.826458792013, "input_tokens": 2995, "output_tokens": 1605}
+{"model": "qwen2.5vl:7b", "seconds": 33.692649457996595, "input_tokens": 3051, "output_tokens": 1624}
